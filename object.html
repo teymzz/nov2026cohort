@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<script>
+  let languages = [1,2,3,4,5]
+
+  console.log(languages[4]);
+
+  let data = {
+    firstname: 'tayo',
+    lastname: 'Oladire',
+    age: 30,
+    color: 'black',
+    gender: 'male',
+    'primary school' : 'success'
+ }
+
+ console.log(data);
+
+ console.log(data['age']);
+ console.log(data['firstname']);
+ console.log(data['primary school']);
+
+ console.log(data.lastname);
+
+ // Exercise:
+
+ let userInfo = {
+
+    names: {
+        firstname : 'sola',
+        lastname: 'Oladire'
+    },
+    schools: {
+        primary: 'Sacred hearts',
+        secondary: [
+            'Ibadan',
+            'GCI', 'QUEEN SCHOOL','WESLEY','OKE-BOLA','GREAT DUKE',{
+                friends : [
+                    'tola','kemi','ike','david','dammy','shakir','ife','dara'
+                ]
+            }
+        ],
+    }
+ }
+
+ console.log(userInfo.schools.secondary[6].friends[7]);
+
+  console.log(userInfo['schools']['secondary'][6]['friends'][7]);
+ 
+  let keys = (Object.keys(data));
+  let values = (Object.values(data));
+
+    console.log(Object.keys(data).length);
+
+    for(let i = 0; i < Object.keys(data).length; i++){
+
+        console.log(keys[i] +' : ' +values[i]);
+        
+    }
+
+    let myUser = {'color':'red'} 
+    console.log(myUser);
+    console.log(myUser.color);
+    console.log(myUser['color']);
+    
+    myUser['class'] = 'SQI'
+    console.log(myUser);
+    myUser['class'] = 'SQI CLASS'
+    console.log(myUser);
+
+    // let data = {
+    //     firstname: 'tayo',
+    //     lastname: 'Oladire',
+    //     age: 30,
+    //     color: 'black',
+    //     gender: 'male',
+    //     'primary school' : 'success'
+    // }
+    // for (const key in data) {
+        
+    //    console.log(value);
+
+        
+    // }
+
+    let data2 = {
+        firstname: 'ade',
+        lastname: 'bola',
+    }
+
+    console.log(data2.firstname);
+    let data2keys = Object.keys(data2); // [firstname, lastname]
+
+    for(let i = 0; i < data2keys.length; i++){
+        console.log(data2keys[i]);
+    }
+
+    for(let i in data2){
+        // console.log(i);
+        console.log(data2[i]);
+    }
+  
+</script>

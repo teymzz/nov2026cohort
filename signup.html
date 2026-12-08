@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="">
+
+        <div action="">
+            <div class=""><input type="text" id="fname" placeholder="firstname"></div>
+            <div class=""><input type="text" id="lname" placeholder="lastname"></div>
+            <div class=""><input type="text" id="email" placeholder="email"></div>
+            <div class=""><input type="text" id="password" placeholder="password"></div>
+            <div class="">
+                <button onclick="submit()">Submit</button>
+            </div>
+        </div>
+
+    </div>
+    
+</body>
+</html>
+
+<script>
+
+    // ^[^\s@]+@[^\s@]+\.[^\s@]+$
+
+    // /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test()
+
+    let userData = []
+
+    function submit(){
+        let fNameField = document.getElementById('fname')
+        let lNameField = document.getElementById('lname')
+        let emailField = document.getElementById('email')
+        let passField = document.getElementById('password')
+
+        let fName = fNameField.value.trim()
+        let lName = lNameField.value.trim()
+        let email = emailField.value.trim()
+        let pass = passField.value
+
+        if(!fName){
+            alert('Please enter your firstname')
+        }else if(!lName){
+            alert('Please enter your lastname')
+        }else if( ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+            alert('Please enter a valid email address')
+        }else if(!pass){
+            alert('Please enter your password')
+        }else{
+            let userdata = {
+                firstname: fName, 
+                lastname: lName, 
+                email: email,
+                password: pass
+            }
+
+            userData.push(userdata)
+
+            console.log(userData);
+            
+        }
+    }
+
+</script>
