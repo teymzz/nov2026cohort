@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<script>
+
+let array = ['sola','bayo', 1, 2]; 
+
+// forEach, map,  some, filter, find, findIndex, every, reduce, sort
+
+
+array.forEach((value, index, arr) => {
+    console.log(value, index, arr);
+})
+
+
+let result = array.map((value, index, arr) => {
+    if(typeof value === 'string'){
+        return value
+    }else{
+        return value + 5
+    }
+    // return (typeof value === 'string')? value : null
+})
+
+
+console.log('...........................................................');
+
+let numbers = [1,2,3,4,5,4,7,4]; 
+
+let result2 = numbers.some((value) => {
+    console.log(value);
+    
+    return ((value >3) && (value < 5))
+})
+
+console.log(result2);
+
+let result3 = numbers.findIndex((value) => {
+    return value === 4;
+})
+
+console.log(result3);
+
+
+let result4 = numbers.find((value) => {
+    return value === 4;
+})
+
+console.log(result3);
+
+let users = [
+    {username: 'ola',age: 15},
+    {username: 'bayo', age: 20},
+    {username: 'tola', age: 65},
+]
+let userIndex = users.findIndex(value => {
+    return value.username === 'bayo'
+})
+
+console.log(userIndex);
+
+let userInfo = users.find(value => {
+    return value.username === 'bayo'
+})
+
+console.log(userInfo);
+
+numbers = [1,2,3,4,5,4,7,4]; 
+let result5 = numbers.every(value => {
+    return typeof value === 'number'
+})
+
+console.log(result5);
+
+let names = ['sola','solamide','olamide','adesola','sade','saheed']
+
+let inputValue = 'sa'
+
+let matches = names.filter((value) => {
+    return value.substr(0, inputValue.length) === inputValue
+})
+
+console.log(matches);
+
+</script>

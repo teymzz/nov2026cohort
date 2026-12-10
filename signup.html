@@ -13,7 +13,7 @@
             <div class=""><input type="text" id="fname" placeholder="firstname"></div>
             <div class=""><input type="text" id="lname" placeholder="lastname"></div>
             <div class=""><input type="text" id="email" placeholder="email"></div>
-            <div class=""><input type="text" id="password" placeholder="password"></div>
+            <div class=""><input type="password" id="password" placeholder="password"></div>
             <div class="">
                 <button onclick="submit()">Submit</button>
             </div>
@@ -30,7 +30,7 @@
 
     // /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test()
 
-    let userData = []
+    let users = []
 
     function submit(){
         let fNameField = document.getElementById('fname')
@@ -40,7 +40,7 @@
 
         let fName = fNameField.value.trim()
         let lName = lNameField.value.trim()
-        let email = emailField.value.trim()
+        let email = emailField.value.trim().toLowerCase()
         let pass = passField.value
 
         if(!fName){
@@ -52,16 +52,36 @@
         }else if(!pass){
             alert('Please enter your password')
         }else{
-            let userdata = {
-                firstname: fName, 
-                lastname: lName, 
-                email: email,
-                password: pass
+
+            'adeola@gmail.com'
+            'ADEOLA@GMAIL.COM'
+
+            let userExist = false;
+
+            for(let i = 0; i < users.length; i++){
+                let data = users[i]; 
+                if(data.email.toLowerCase() === email){
+                    userExist = true
+                    break; 
+                }
             }
 
-            userData.push(userdata)
+            if(userExist){
+                alert('This user already exists')
+            }else{
 
-            console.log(userData);
+                let userdata = {
+                    firstname: fName, 
+                    lastname: lName, 
+                    email: email,
+                    password: pass
+                }
+    
+                users.push(userdata)
+                alert('user registered successfully')
+            }
+
+            console.log(users);
             
         }
     }

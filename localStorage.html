@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+
+<script>
+    // console.log(localStorage.getItem('furniture'));
+    // localStorage.setItem('furniture', 'table')
+
+    // localStorage.removeItem('furniture')
+
+    let data = {
+        name: 'adeola',
+        age: 30,
+        color: 'black',
+        height: 1.5,
+        gender: 'female',
+    }
+
+    console.log(data);
+
+    // From JSON object format to string
+    let stringFormat = JSON.stringify(data); // string
+
+    console.log(stringFormat); // string
+
+    let objectFormat = JSON.parse(stringFormat); // string
+
+    console.log(objectFormat); // object
+    
+    
+</script>

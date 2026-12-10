@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f4ff">
+    <title>Create your account</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px 18px;
+            color: #24213a;
+            background: radial-gradient(circle at 10% 10%, #e7e5ff 0, transparent 32%), #f7f6fb;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .card {
+            width: min(100%, 470px);
+            padding: 42px;
+            background: #fff;
+            border: 1px solid #eeedf4;
+            border-radius: 22px;
+            box-shadow: 0 24px 70px #29205d12;
+        }
+        .mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #fff; background: #6854d9; font-size: 21px; font-weight: 800; }
+        h1 { margin: 24px 0 8px; font-size: 30px; letter-spacing: -1px; }
+        .intro { margin: 0 0 28px; color: #77758a; line-height: 1.6; }
+        .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        label { display: block; margin: 0 0 8px; color: #454258; font-size: 13px; font-weight: 650; }
+        .field { margin-bottom: 18px; }
+        input {
+            width: 100%; height: 48px; padding: 0 14px;
+            border: 1px solid #dedde8; border-radius: 10px;
+            outline: none; color: #24213a; background: #fff; font: inherit;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        input::placeholder { color: #aaa8b8; }
+        input:focus { border-color: #7866e4; box-shadow: 0 0 0 3px #7866e426; }
+        .hint { margin: -10px 0 20px; color: #8b899a; font-size: 12px; }
+        button { width: 100%; height: 50px; border: 0; border-radius: 10px; color: white; background: #6854d9; font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+        button:hover { background: #5742c5; transform: translateY(-1px); }
+        button:focus-visible { outline: 3px solid #b8afff; outline-offset: 3px; }
+        .terms { margin: 20px 0 0; color: #8b899a; text-align: center; font-size: 12px; line-height: 1.6; }
+        .terms a, .login a { color: #604ccf; font-weight: 650; text-decoration: none; }
+        .login { margin: 24px 0 0; color: #77758a; text-align: center; font-size: 14px; }
+        @media (max-width: 480px) { .card { padding: 30px 22px; } .name-row { grid-template-columns: 1fr; gap: 0; } h1 { font-size: 27px; } }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="mark" aria-hidden="true">S</div>
+        <h1>Create your account</h1>
+        <p class="intro">Join us today. It only takes a minute to get started.</p>
+        <div class="name-row">
+            <div class="field">
+                <label for="fname">First name</label>
+                <input type="text" id="fname" name="firstname" placeholder="Ada" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+                <label for="lname">Last name</label>
+                <input type="text" id="lname" name="lastname" placeholder="Lovelace" autocomplete="family-name" required>
+            </div>
+        </div>
+        <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <p class="hint">Use at least 8 characters.</p>
+        <button type="submit" onclick="submit()">Create account</button>
+
+        <p class="terms">By creating an account, you agree to our <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>
+        <p class="login">Already have an account? <a href="#login">Sign in</a></p>
+    </main>
+</body>
+</html>
+
+<script>
+
+
+    let userInfo = JSON.parse(localStorage.getItem('users')) || []
+
+    console.log(userInfo);
+    
+    function submit() {
+
+        let fnameField = document.getElementById('fname')
+        let lnameField = document.getElementById('lname')
+        let emailField = document.getElementById('email')
+        let passwordField = document.getElementById('password')
+
+        let fNameValue =fnameField.value.trim()
+        let lNameValue =lnameField.value.trim()
+        let emailValue =emailField.value.trim()
+        let passValue =passwordField.value
+
+        console.log(fNameValue);
+        console.log(lNameValue);
+        console.log(emailValue);
+        console.log(passValue);
+
+        if(!fNameValue){
+            alert('Please enter your firstname')
+        }else if(!lNameValue){
+            alert('Please enter your lastame')
+        }else if( ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)){
+            alert('Please enter a valid email')
+        }else if(passValue.trim().length < 6){
+            alert('Password characters must be greater than 5')
+        }else{
+
+            let userFound = userInfo.find(value => {
+                return value.email === emailValue
+            })
+            
+
+            if(userFound){
+                alert('User exists')
+            }else{
+                
+                userInfo.push({
+                    firstname: fNameValue,
+                    lastname: lNameValue,
+                    email: emailValue,
+                    password: passValue,
+                })
+
+                fnameField.value = ''
+                lnameField.value = ''
+                emailField.value = ''
+                passwordField.value = ''
+
+                let stringFormat = JSON.stringify(userInfo);
+
+                localStorage.setItem('users', stringFormat)
+
+                alert('User signed up successfully')
+
+                window.location.href = 'login.html'
+            }
+
+
+        }
+        
+
+    }
+
+</script>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="text" id="searchField" oninput="search()"> 
+    <!-- <button onclick="search()">Search name</button> -->
+
+    <div id="results"></div>
+    
+</body>
+</html>
+
+<script>
+
+    let names = ['Akinola','Adeyemi','Adeyeye','Olusola','Olamide','Olayemi','Ikeoluwa','David','Ifeoluwa','Dammy','Shakir','Yemi']
+   
+    function search() {
+
+        let inputValue = document.getElementById('searchField').value.trim().toLowerCase()  // adey
+
+        let inputLength = inputValue.length // 4
+
+        let nameFiltered = names.filter(value => {
+            let prefix = value.substr(0, inputLength)  // akin
+            return prefix.toLowerCase() === inputValue; 
+        })
+
+        console.log(nameFiltered);
+        
+       document.getElementById('results').innerHTML = '' // clear
+
+       nameFiltered.forEach((value) => {
+          document.getElementById('results').innerHTML += value + '<br>'
+       })
+        
+
+    }
+</script>
